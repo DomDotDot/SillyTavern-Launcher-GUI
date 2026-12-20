@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+
+# Tauri / Rust build artifacts & auto-generated schemas
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Local / portable SillyTavern runtime, bridge workspace & backups
+SillyTavern/
+SillyTavern-backups/
+antigravity-rp-workspace/
+launcher-settings.json
+*.bak
+
+# Local workspace & agent files (machine-specific paths / personal notes)
+AGENTS.md
+GEMINI.md
+instructions.txt
+.agents/
+
+# Environment, IDE & OS files
+.env
+.env.*
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,442 @@
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+
+  /* Windows 11 Fluent layered surfaces */
+  --bg-canvas: light-dark(#f3f3f3, #202020);
+  --bg-mica-sidebar: light-dark(#eeeeee, #1c1c1c);
+  --bg-card: light-dark(#ffffff, #2b2b2b);
+  --bg-card-secondary: light-dark(#f9f9f9, #272727);
+  --bg-control: light-dark(#fbfbfb, #323232);
+  --bg-control-hover: light-dark(#f2f2f2, #3a3a3a);
+  --bg-control-active: light-dark(#e9e9e9, #2e2e2e);
+  --bg-nav-active: light-dark(rgba(0, 0, 0, 0.055), rgba(255, 255, 255, 0.07));
+  --bg-nav-hover: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.045));
+
+  /* Borders & Hairlines */
+  --border-hairline: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08));
+  --border-control: light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.12));
+  --border-strong: light-dark(rgba(0, 0, 0, 0.24), rgba(255, 255, 255, 0.2));
+
+  /* Text Hierarchy */
+  --text-primary: light-dark(#1a1a1a, #ffffff);
+  --text-secondary: light-dark(#5c5c5c, #c5c5c5);
+  --text-tertiary: light-dark(#767676, #949494);
+
+  /* Windows 11 System Blue Accent */
+  --accent: light-dark(#0067c0, #60cdff);
+  --accent-hover: light-dark(#005a9e, #4cc2ff);
+  --accent-pressed: light-dark(#004c87, #38b5f5);
+  --accent-fg: light-dark(#ffffff, #0a0a0a);
+  --accent-subtle: light-dark(rgba(0, 103, 192, 0.1), rgba(96, 205, 255, 0.14));
+
+  /* Semantic Status Colors */
+  --success: light-dark(#0f7b0f, #6ccb5f);
+  --success-bg: light-dark(#dff6dd, rgba(108, 203, 95, 0.14));
+  --warning: light-dark(#9d5d00, #fce100);
+  --warning-bg: light-dark(#fff4ce, rgba(252, 225, 0, 0.13));
+  --danger: light-dark(#c42b1c, #ff99a4);
+  --danger-bg: light-dark(#fde7e9, rgba(255, 153, 164, 0.14));
+  --info: light-dark(#0067c0, #60cdff);
+  --info-bg: light-dark(#e5f1fb, rgba(96, 205, 255, 0.14));
+
+  /* Shadows */
+  --shadow-card: light-dark(0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.24));
+  --shadow-flyout: light-dark(0 8px 24px rgba(0, 0, 0, 0.14), 0 8px 28px rgba(0, 0, 0, 0.5));
+
+  /* Scrollbars (>= 3:1 contrast) */
+  --scrollbar-thumb: light-dark(#767676, #8f8f8f);
+  --scrollbar-track: light-dark(#ebebeb, #242424);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+input,
+textarea,
+select,
+code,
+pre,
+.selectable {
+  user-select: text;
+}
+
+.fluent-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .fluent-scroll {
+    scrollbar-width: auto;
+  }
+  .fluent-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .fluent-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 5px;
+  }
+  .fluent-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+.fluent-console-surface {
+  color-scheme: dark;
+  background-color: #141414;
+  color: #e6e6e6;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  --scrollbar-thumb: #6f6f6f;
+  --scrollbar-track: #1b1b1b;
+}
+
+/* Windows 11 Controls */
+.fluent-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+}
+
+.fluent-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  border: 1px solid var(--border-control);
+  background-color: var(--bg-control);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+  white-space: nowrap;
+}
+
+.fluent-btn:hover:not(:disabled) {
+  background-color: var(--bg-control-hover);
+}
+
+.fluent-btn:active:not(:disabled) {
+  background-color: var(--bg-control-active);
+}
+
+.fluent-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fluent-btn:focus-visible,
+.fluent-input:focus-visible,
+.fluent-select:focus-visible,
+.fluent-textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.fluent-btn-primary {
+  background-color: var(--accent);
+  border-color: transparent;
+  color: var(--accent-fg);
+}
+
+.fluent-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.fluent-btn-primary:active:not(:disabled) {
+  background-color: var(--accent-pressed);
+}
+
+.fluent-btn-danger {
+  background-color: var(--danger-bg);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+  color: var(--danger);
+}
+
+.fluent-btn-danger:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--danger) 22%, transparent);
+}
+
+.fluent-btn-subtle {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.fluent-btn-subtle:hover:not(:disabled) {
+  background-color: var(--bg-nav-hover);
+}
+
+.fluent-input,
+.fluent-select,
+.fluent-textarea {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-primary);
+  background-color: var(--bg-control);
+  border: 1px solid var(--border-control);
+  border-bottom-color: var(--border-strong);
+  border-radius: 5px;
+  padding: 6px 10px;
+}
+
+.fluent-input:focus,
+.fluent-select:focus,
+.fluent-textarea:focus {
+  border-bottom-color: var(--accent);
+}
+
+/* Native Modal <dialog> */
+dialog.fluent-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-flyout);
+  max-width: min(500px, calc(100vw - 32px));
+  width: 100%;
+}
+
+dialog.fluent-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.fluent-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(2px);
+}
+
+/* Native Popover Toast Stack */
+.fluent-toast-region {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+  pointer-events: none;
+  max-width: 380px;
+  width: calc(100vw - 32px);
+}
+
+.fluent-toast {
+  position: static;
+  inset: auto;
+  margin: 0;
+  width: 100%;
+  pointer-events: auto;
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-flyout);
+  padding: 10px 12px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 150ms ease, transform 150ms ease, display 150ms;
+  transition-behavior: allow-discrete;
+}
+
+.fluent-toast:is(:popover-open, .\:popover-open) {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .fluent-toast:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluent-btn,
+  .fluent-toast {
+    transition: none;
+  }
+}
+
+.inclusively-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Brand-consistent native checkboxes */
+.fluent-checkbox {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Native <progress> styled per Modern Web Guidance */
+.fluent-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 1e5px;
+  background-color: var(--bg-control-hover);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+  container-type: inline-size;
+  --progress-bar-indeterminate-size: 30%;
+  --progress-bar-indeterminate-animation-duration: 1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluent-progress {
+    --progress-bar-indeterminate-animation-duration: 10s;
+  }
+}
+
+.fluent-progress:indeterminate {
+  --progress-bar-animation: fluent-progress-indeterminate
+    var(--progress-bar-indeterminate-animation-duration) infinite linear;
+}
+
+.fluent-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.fluent-progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 1e5px;
+  transition: inline-size 250ms ease;
+  animation: var(--progress-bar-animation, revert-rule);
+}
+
+.fluent-progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 1e5px;
+  transition: inline-size 250ms ease;
+  animation: var(--progress-bar-animation, revert-rule);
+}
+
+@keyframes fluent-progress-indeterminate {
+  from,
+  to {
+    inline-size: var(--progress-bar-indeterminate-size);
+    margin-right: auto;
+  }
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 100cqi;
+  }
+}
+
+/* Native <details> disclosure for progressive advanced options */
+.fluent-details {
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  background-color: var(--bg-card-secondary);
+}
+
+.fluent-details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.fluent-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fluent-details > summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.75px solid currentColor;
+  border-bottom: 1.75px solid currentColor;
+  transform: rotate(-45deg);
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+
+.fluent-details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fluent-details > summary::before {
+    transition: transform 180ms ease;
+  }
+}
+
+.fluent-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.fluent-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fluent-details::details-content {
+    transition: block-size 220ms ease, content-visibility 220ms ease, display 220ms ease;
+    transition-behavior: allow-discrete;
+  }
+}
